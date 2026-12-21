@@ -1,9 +1,10 @@
-<!ELEMENT r (lics?, e+, xhtml:script?) >
-<!ATTLIST r xmlns:xhtml CDATA #FIXED "http://www.w3.org/1999/xhtml"
-    xml:lang ( nob | eng | fkv ) #IMPLIED
->
+<!-- Dictionary root -->
+<!ELEMENT r (lics?, e+, xhtml:script?)>
 <!ATTLIST r
-      id ( fkvnob ) #IMPLIED >
+    xmlns:xhtml CDATA #FIXED "http://www.w3.org/1999/xhtml"
+    xml:lang (nob | eng | fkv) #IMPLIED
+    id (fkvnob) #IMPLIED
+>
 
 <!--
 <!ELEMENT r (lics?, e+, xhtml:script?) >
@@ -12,91 +13,142 @@
  id ( fkvnob | nobfkv ) #IMPLIED
  >
 -->
-
 <!-- the header -->
-<!ELEMENT lics (lic, ref*, sourcenote*) >
-<!ATTLIST lics xml:space (default|preserve) 'preserve'
+<!-- Header with license, references, and source notes -->
+<!ELEMENT lics (lic, ref*, sourcenote*)>
+<!ATTLIST lics
+    xml:space (default | preserve) 'preserve'
     xmlns:xhtml CDATA #FIXED "http://www.w3.org/1999/xhtml"
 >
+
+<!-- License text -->
 <!ELEMENT lic (#PCDATA|a)*>
-<!ATTLIST lic xml:lang ( en | nno ) #IMPLIED >
-<!ELEMENT ref (#PCDATA|a|i)*>
-<!ELEMENT sourcenote (#PCDATA|a)*>
+<!ATTLIST lic
+    xml:lang (en | nno) #IMPLIED
+>
+
+<!-- Link text -->
 <!ELEMENT a (#PCDATA)>
+
+<!-- Reference in the header -->
+<!ELEMENT ref (#PCDATA|a|i)*>
+
+<!-- Inline text in a header reference -->
 <!ELEMENT i (#PCDATA)>
 
-<!ELEMENT e ( lg, mg+ ) >
+<!-- Note about a dictionary source -->
+<!ELEMENT sourcenote (#PCDATA|a)*>
+
 <!-- ATTLIST e reverse NMTOKEN #IMPLIED -->
-<!ATTLIST e src CDATA #REQUIRED >
-<!ATTLIST e dial (p|r|v|pv|rv|pr|prv) #IMPLIED
- id  CDATA #IMPLIED
- reverse (yes) #IMPLIED
- >
+<!-- Dictionary entry -->
+<!ELEMENT e (lg, mg+)>
+<!ATTLIST e
+    src CDATA #REQUIRED
+    dial (p | r | v | pv | rv | pr | prv) #IMPLIED
+    id CDATA #IMPLIED
+    reverse (yes) #IMPLIED
+>
 
-<!ELEMENT l ( #PCDATA ) >
-<!ATTLIST l comment CDATA #IMPLIED >
-<!ATTLIST l nr ( Pl ) #IMPLIED >
-<!ATTLIST l pos ( A | Abbr | Adv | CC | CS | Clt | Interj |
-                  N | Num | Pcle | Po | Pr | Pron | Qu | V ) #IMPLIED >
-<!ATTLIST l src NMTOKEN #IMPLIED >
-<!ATTLIST l stem ( 2syll | 3syll | weak ) #IMPLIED >
-<!ATTLIST l t_type ( Phrase ) #IMPLIED >
-<!ATTLIST l type NMTOKEN #IMPLIED >
-<!ATTLIST l val ( IV | TV ) #IMPLIED >
-<!ATTLIST l dial (p|j|v|pv|jv|pj) #IMPLIED >
-<!ATTLIST l sem_type ( Obj | Org | Plc ) #IMPLIED >
-<!ATTLIST l outer_cases ( True | False ) #IMPLIED >
-<!ATTLIST l hid CDATA #IMPLIED >
-<!ATTLIST l re CDATA #IMPLIED >
-<!ATTLIST l context CDATA #IMPLIED >
+<!-- Lemma group -->
+<!ELEMENT lg (l, lemma_ref*, stem*, analysis*, mini_paradigm*, algu?)>
 
+<!-- Lemma -->
+<!ELEMENT l (#PCDATA)>
+<!ATTLIST l
+    comment CDATA #IMPLIED
+    nr (Pl) #IMPLIED
+    pos (A | Abbr | Adv | CC | CS | Clt | Interj | N | Num | Pcle | Po | Pr | Pron | Qu
+         | V) #IMPLIED
+    src NMTOKEN #IMPLIED
+    stem (2syll | 3syll | weak) #IMPLIED
+    t_type (Phrase) #IMPLIED
+    type NMTOKEN #IMPLIED
+    val (IV | TV) #IMPLIED
+    dial (p | j | v | pv | jv | pj) #IMPLIED
+    sem_type (Obj | Org | Plc) #IMPLIED
+    outer_cases (True | False) #IMPLIED
+    hid CDATA #IMPLIED
+    re CDATA #IMPLIED
+    context CDATA #IMPLIED
+>
 
-<!ELEMENT lg ( l, lemma_ref*, stem*, analysis*, mini_paradigm*, algu?) >
-<!ELEMENT lemma_ref (#PCDATA) >
-<!ATTLIST lemma_ref lemmaID CDATA #IMPLIED >
-<!ELEMENT analysis (#PCDATA|wordform)* >
-<!ATTLIST analysis ms CDATA #IMPLIED >
-<!ELEMENT wordform (#PCDATA) >
-<!ELEMENT mini_paradigm (analysis+) >
+<!-- Reference to another lemma -->
+<!ELEMENT lemma_ref (#PCDATA)>
+<!ATTLIST lemma_ref
+    lemmaID CDATA #IMPLIED
+>
+
+<!-- Stem information -->
+<!ELEMENT stem (#PCDATA)>
+
+<!-- Morphological analysis -->
+<!ELEMENT analysis (#PCDATA|wordform)*>
+<!ATTLIST analysis
+    ms CDATA #IMPLIED
+>
+
+<!-- Word form -->
+<!ELEMENT wordform (#PCDATA)>
+
+<!-- Selection of forms from an inflection paradigm -->
+<!ELEMENT mini_paradigm (analysis+)>
 
 <!-- algu = lemma IDs in the algu database -->
-<!ELEMENT algu EMPTY >
+<!-- Lemma identifiers in the Álgu database -->
+<!ELEMENT algu EMPTY>
 <!ATTLIST algu
-      lekseemi_id CDATA #REQUIRED >
-<!ATTLIST algu
-      sanue_id CDATA #REQUIRED >
+    lekseemi_id CDATA #REQUIRED
+    sanue_id CDATA #REQUIRED
+>
 
-<!ELEMENT mg ( re?, tg+ ) >
+<!-- Meaning group -->
+<!ELEMENT mg (re?, tg+)>
 
+<!-- Domain or usage restriction -->
+<!ELEMENT re (#PCDATA)>
 
-<!ELEMENT stem ( #PCDATA ) >
+<!-- Translation group -->
+<!ELEMENT tg (re?, t+, xg*, syng*)>
+<!ATTLIST tg
+    comment CDATA #IMPLIED
+    re CDATA #IMPLIED
+    xml:lang NMTOKEN #FIXED "nob"
+    dial (p | j | v | pv | jv | pj) #IMPLIED
+>
 
-<!ELEMENT re ( #PCDATA ) >
+<!-- Translation -->
+<!ELEMENT t (#PCDATA)>
+<!ATTLIST t
+    comment CDATA #IMPLIED
+    gen (f | m | n) #IMPLIED
+    nr (Pl) #IMPLIED
+    pos (A | Adv | CC | CS | Cp | Det | Interj | N | Num | Po | Pr | Pron | V) #IMPLIED
+    t_type (expl | Phrase) #IMPLIED
+    type (Prop) #IMPLIED
+>
 
-<!ELEMENT tg ( re?, t+,  xg*, syng* ) >
-<!ATTLIST tg comment CDATA #IMPLIED >
-<!ATTLIST tg re CDATA #IMPLIED >
-<!ATTLIST tg xml:lang NMTOKEN #FIXED "nob" >
-<!ATTLIST tg dial (p|j|v|pv|jv|pj) #IMPLIED >
+<!-- Example group -->
+<!ELEMENT xg (x, xt)>
+<!ATTLIST xg
+    re CDATA #IMPLIED
+>
 
-<!ELEMENT t ( #PCDATA ) >
-<!ATTLIST t comment CDATA #IMPLIED >
-<!ATTLIST t gen ( f | m | n ) #IMPLIED >
-<!ATTLIST t nr ( Pl ) #IMPLIED >
-<!ATTLIST t pos ( A | Adv | CC | CS | Cp | Det | Interj |
-                  N | Num | Po | Pr | Pron | V ) #IMPLIED >
-<!ATTLIST t t_type ( expl | Phrase )  #IMPLIED >
-<!ATTLIST t type ( Prop ) #IMPLIED >
+<!-- Example in the source language -->
+<!ELEMENT x (#PCDATA)>
 
-<!ELEMENT xg ( x, xt ) >
-<!ATTLIST xg re CDATA #IMPLIED >
-<!ELEMENT x ( #PCDATA ) >
-<!ELEMENT xt ( #PCDATA ) >
+<!-- Example translation -->
+<!ELEMENT xt (#PCDATA)>
 
-<!ELEMENT syng ( syn+ ) >
-<!ELEMENT syn ( #PCDATA ) >
+<!-- Synonym group -->
+<!ELEMENT syng (syn+)>
 
-<!ELEMENT xhtml:script EMPTY >
-<!ATTLIST xhtml:script type CDATA #FIXED "text/javascript" >
-<!ATTLIST xhtml:script src  CDATA #IMPLIED >
-<!ATTLIST xhtml:script xmlns:xhtml CDATA #FIXED "http://www.w3.org/1999/xhtml" >
+<!-- Synonym -->
+<!ELEMENT syn (#PCDATA)>
+
+<!-- XHTML script for displaying the dictionary -->
+<!ELEMENT xhtml:script EMPTY>
+<!ATTLIST xhtml:script
+    type CDATA #FIXED "text/javascript"
+    src CDATA #IMPLIED
+    xmlns:xhtml CDATA #FIXED "http://www.w3.org/1999/xhtml"
+>
