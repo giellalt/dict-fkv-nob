@@ -43733,6 +43733,28 @@ For the full license text, see the link above.</lic>
       <mg>
          <tg xml:lang="nob">
             <t pos="N">varme</t>
+            <xg>
+               <x>Auringon lämpö tuntui hyvältä.</x>
+               <xt>Varmen fra sola føltes godt.</xt>
+            </xg>
+            <xg>
+               <x>Hänessä oon lämppöö.</x>
+               <xt>Hun har en varme i seg.</xt>
+            </xg>
+         </tg>
+      </mg>
+   </e>
+   <e src="anb">
+      <lg>
+         <l pos="N">lämmin</l>
+      </lg>
+      <mg>
+         <tg xml:lang="nob">
+            <t pos="N">varme</t>
+            <xg>
+               <x>Huonet pittää lämpimän pitkän aijan.</x>
+               <xt>Huset holder lenge på varmen.</xt>
+            </xg>
          </tg>
       </mg>
    </e>
