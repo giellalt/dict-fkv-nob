@@ -2673,6 +2673,11 @@ For the full license text, see the link above.</lic>
             <t pos="Adv">av seg selv</t>
          </tg>
       </mg>
+      <mg>
+         <tg xml:lang="nob">
+            <t pos="Adv">automatisk</t>
+         </tg>
+      </mg>
    </e>
    <!--   <e src="ta">
       <lg>
@@ -14724,6 +14729,16 @@ For the full license text, see the link above.</lic>
          <tg xml:lang="nob">
             <t pos="A">evig</t>
             <t t_type="Phrase">for alltid</t>
+         </tg>
+      </mg>
+   </e>
+   <e src="ki">
+      <lg>
+         <l pos="Adv">automaattisesti</l>
+      </lg>
+      <mg>
+         <tg xml:lang="nob">
+            <t pos="A">automatisk</t>
          </tg>
       </mg>
    </e>
