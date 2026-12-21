@@ -28290,11 +28290,18 @@ For the full license text, see the link above.</lic>
       <mg>
          <tg xml:lang="nob">
             <t pos="V">nekte</t>
+            <xg>
+               <x>Het kielttäyđythiin vastaamasta kysymyksheen.</x>
+               <xt>De nektet å svare på spørsmålet.</xt>
+            </xg>
+         </tg>
+      </mg>
+      <mg>
+         <tg xml:lang="nob">
             <t t_type="Phrase">takke nei</t>
             <xg>
-               <x>Talvi talven pörästä het kielttäyđythiin valittamasta raatihuonheen toimista paikan usheitten
-               kođittomiitten asukkhaitten eđesta.</x>
-               <xt>De nektet vinter for vinter å saksøke rådhuset på vegne av områdets mange husløse beboere.</xt>
+               <x>Mie kielttäyđyn tarjouksesta.</x>
+               <xt>Jeg takker nei til tilbudet.</xt>
             </xg>
          </tg>
       </mg>
